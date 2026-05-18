@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDGs Plastic-Free Sustainability – Beach Cleanup</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:
+    linear-gradient(to bottom,
+    #6ec6ff 0%,
+    #87d7ff 45%,
+    #f9d79d 46%,
+    #f4c97d 100%);
+}
+
+/* HEADER */
+.top-bar{
+    position:absolute;
+    top:15px;
+    left:20px;
+    right:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    z-index:1000;
+}
+
+.title{
+    font-size:34px;
+    font-weight:900;
+    color:#ffffff;
+    text-shadow:2px 2px 5px rgba(0,0,0,0.4);
+    max-width:65%;
+}
+
+.scoreboard{
+    text-align:right;
+    background:rgba(255,255,255,0.75);
+    padding:12px 18px;
+    border-radius:14px;
+    font-weight:bold;
+    color:#003b57;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* SUN */
+.sun{
+    position:absolute;
+    top:40px;
+    right:70px;
+    width:110px;
+    height:110px;
+    background:radial-gradient(circle, #fff799 20%, #ffd43b 70%);
+    border-radius:50%;
+    box-shadow:0 0 50px #ffd43b;
+    z-index:1;
+}
+
+/* CLOUD */
+.cloud{
+    position:absolute;
+    top:80px;
+    left:-250px;
+    width:220px;
+    height:70px;
+    background:white;
+    border-radius:50px;
+    animation:floatCloud 35s linear infinite;
+    opacity:0.9;
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:white;
+    border-radius:50%;
+}
+
+.cloud::before{
+    width:90px;
+    height:90px;
+    top:-40px;
+    left:30px;
+}
+
+.cloud::after{
+    width:110px;
+    height:110px;
+    top:-55px;
+    right:25px;
+}
+
+@keyframes floatCloud{
+    from{transform:translateX(0);}
+    to{transform:translateX(calc(100vw + 400px));}
+}
+
+/* SEA */
+.sea{
+    position:absolute;
+    top:45%;
+    width:100%;
+    height:12%;
+    background:
+    repeating-linear-gradient(
+        -10deg,
+        #1ea8fc,
+        #1ea8fc 10px,
+        #35b6ff 10px,
+        #35b6ff 20px
+    );
+}
+
+/* GAME AREA */
+#gameArea{
+    position:relative;
+    width:100%;
+    height:100vh;
+}
+
+/* TRASH */
+.trash{
+    position:absolute;
+    cursor:pointer;
+    user-select:none;
+    transition:transform 0.15s;
+}
+
+.trash:hover{
+    transform:scale(1.25);
+}
+
+/* MESSAGE */
+#message{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    background:rgba(255,255,255,0.92);
+    padding:30px 60px;
+    border-radius:20px;
+    font-size:42px;
+    font-weight:900;
+    color:#008a4b;
+    display:none;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    z-index:9999;
+}
+
+/* TORTOISES */
+.tortoise{
+    position:absolute;
+    font-size:55px;
+    bottom:70px;
+    animation:tortoiseMove 18s linear infinite;
+    z-index:5;
+}
+
+.tortoise2{
+    position:absolute;
+    font-size:45px;
+    bottom:120px;
+    left:65%;
+    animation:tortoiseMove2 22s linear infinite;
+    z-index:5;
+}
+
+@keyframes tortoiseMove{
+    from{left:-100px;}
+    to{left:110%;}
+}
+
+@keyframes tortoiseMove2{
+    from{left:110%;}
+    to{left:-120px;}
+}
+
+/* CRABS */
+.crab{
+    position:absolute;
+    font-size:42px;
+    bottom:35px;
+    left:20%;
+    animation:crabWalk 7s ease-in-out infinite alternate;
+    z-index:6;
+}
+
+.crab2{
+    position:absolute;
+    font-size:36px;
+    bottom:50px;
+    left:75%;
+    animation:crabWalk2 9s ease-in-out infinite alternate;
+    z-index:6;
+}
+
+@keyframes crabWalk{
+    from{transform:translateX(0);}
+    to{transform:translateX(120px);}
+}
+
+@keyframes crabWalk2{
+    from{transform:translateX(0);}
+    to{transform:translateX(-100px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sun"></div>
+<div class="cloud"></div>
+
+<!-- TORTOISES -->
+<div class="tortoise">🐢</div>
+<div class="tortoise2">🐢</div>
+
+<!-- CRABS -->
+<div class="crab">🦀</div>
+<div class="crab2">🦀</div>
+
+<div class="top-bar">
+    <div class="title">
+        SDGs Plastic-Free Sustainability – Beach Cleanup
+    </div>
+
+    <div class="scoreboard">
+        <div>Score: <span id="score">0</span></div>
+        <div>Collected: <span id="collected">0</span>/50</div>
+        <div>Performance: <span id="performance">0%</span></div>
+    </div>
+</div>
+
+<div class="sea"></div>
+
+<div id="gameArea"></div>
+
+<div id="message">
+    🌍 Mission Complete! 🌊
+</div>
+
+<script>
+const gameArea = document.getElementById("gameArea");
+
+const trashIcons = [
+    { icon:"🧴", min:18, max:34, score:15 }, // plastic bottle
+    { icon:"🥤", min:20, max:38, score:20 }, // drink cup
+    { icon:"📦", min:20, max:36, score:18 }, // paper container
+    { icon:"🛍️", min:20, max:40, score:25 }, // plastic bag
+    { icon:"🍱", min:22, max:38, score:22 }, // styrofoam box
+    { icon:"🧃", min:20, max:35, score:17 }, // drink pack
+    { icon:"🗑️", min:24, max:42, score:28 }, // garbage
+    { icon:"🥫", min:18, max:30, score:14 }  // can
+];
+
+const totalTrash = 50;
+
+let score = 0;
+let collected = 0;
+
+function random(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function createTrash(){
+    for(let i=0;i<totalTrash;i++){
+        const trashType = trashIcons[Math.floor(Math.random()*trashIcons.length)];
+
+        const trash = document.createElement("div");
+        trash.classList.add("trash");
+
+        trash.innerHTML = trashType.icon;
+
+        const size = random(trashType.min, trashType.max);
+        trash.style.fontSize = size + "px";
+
+        // LOWER HALF OF BEACH
+        const x = random(10, window.innerWidth - 60);
+        const y = random(window.innerHeight*0.55, window.innerHeight - 70);
+
+        trash.style.left = x + "px";
+        trash.style.top = y + "px";
+
+        // RANDOM ROTATION
+        const rotation = random(0,360);
+        trash.style.transform = `rotate(${rotation}deg)`;
+
+        trash.dataset.score = trashType.score;
+
+        trash.addEventListener("click", function(){
+            score += Number(trash.dataset.score);
+            collected++;
+
+            document.getElementById("score").textContent = score;
+            document.getElementById("collected").textContent = collected;
+            const performance = Math.floor((collected/totalTrash)*100);
+            document.getElementById("performance").textContent = performance + "%";
+
+            trash.remove();
+
+            if(collected === totalTrash){
+                document.getElementById("message").style.display = "block";
+            }
+        });
+
+        gameArea.appendChild(trash);
+    }
+}
+
+createTrash();
+</script>
+
+</body>
+</html>
